@@ -1,0 +1,37 @@
+// Quickshell integration for Niri, installed by dotfiles/install.sh.
+// Add this line to ~/.config/niri/config.kdl if the installer could not:
+//   include "quickshell.kdl"
+
+binds {
+    Alt+W { spawn "qs" "ipc" "call" "shell" "wallpapers"; }
+    Alt+V { spawn "qs" "ipc" "call" "shell" "clipboard"; }
+    Alt+C { spawn "qs" "ipc" "call" "shell" "control"; }
+    Alt+T { spawn "qs" "ipc" "call" "shell" "themes"; }
+    Alt+M { spawn "qs" "ipc" "call" "shell" "media"; }
+    Alt+P { spawn "qs" "ipc" "call" "shell" "power"; }
+}
+
+spawn-at-startup "quickshell"
+spawn-at-startup "swayidle" "-w"
+
+// Layer shadows are intentionally omitted: niri draws them behind the
+// whole layer surface, and the island surface is larger than the pill.
+layer-rule {
+    match namespace="^dynamic-island$"
+    background-effect {
+        blur true
+        xray false
+        noise 0.03
+        saturation 1.2
+    }
+}
+
+layer-rule {
+    match namespace="^quickshell-(osd|tray)$"
+    background-effect {
+        blur true
+        xray false
+        noise 0.03
+        saturation 1.2
+    }
+}
